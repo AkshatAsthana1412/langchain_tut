@@ -40,7 +40,7 @@ def format_docs(docs: List[Document]):
     """Format retrieved documents into a string"""
     return "\n\n".join(doc.page_content for doc in docs)
 
-def retrival_chain_without_lcel(query):
+def retrival_chain_without_lcel(query: str) -> str:
     """Manually retrieve documents, format them and generate the response"""
 
     # step 1: retrieve relevant documents from vector store
@@ -49,12 +49,17 @@ def retrival_chain_without_lcel(query):
     # step 2: format documents
     formatted_docs = format_docs(docs)
 
-    # step 3: generate response pass in the formatted documents and the query as prompt template
+    # step 3: generate response, pass in the formatted documents and the query as prompt template
     response = llm.invoke(prompt_template.format_messages(context=formatted_docs, question=query))
     return response.content
+
+def retrival_chain_with_lcel(query: str) -> str:
+    """Use LangChain's LCEL to retrieve documents, format them and generate the response"""
+    pass
 
 if __name__ == "__main__":
     print("Retrieving...")
     query = "What is the use of martingales?"
     response = retrival_chain_without_lcel(query)
     print(response)
+
